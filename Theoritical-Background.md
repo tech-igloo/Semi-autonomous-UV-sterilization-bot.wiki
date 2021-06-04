@@ -93,7 +93,7 @@ Even though ESP32 has a grid-based3.3V logic level we are assuming that the moto
 * If we want to change it in the duty cycle percentage for 3.3V logic =~ 8%. 
 
 ### Data Storage 
-Version 1:   
+#### [Version 1:](https://github.com/tech-igloo/Semi-autonomous-UV-sterilization-bot)
 All the Wi-Fi credentials(SSID and password), recorded paths and the path names are stored in ESP32 flash using the SPIFFS file system. Two text files have been created, one for storing Wi-Fi data and the second for recording the path and storing its name. We have limited the maximum number of Wi-Fi credentials that a user can store to 5 and the maximum number of paths that can be stored in the file as 5. Wi-Fi data is updated as and when new networks are added in the STA mode. In the case of path storage, initially, the user must record the path using manual mode and the path is stored as a series of operations taken by the user separated by spaces in the paths.txt file, the pathname that the user enters is stored as the last element of the path. This data is appended to the path.txt file when recording is completed and the number of valid paths is updated. Different paths are separated by “\n” characters. In the code, mention of temp.txt is also there but that acts as a temporary file to copy the previous data and add new data which is then renamed to path.txt, after deleting the previous path.txt file. The representation of data stored in the file is shown below.
 the 
 ```
@@ -143,7 +143,7 @@ x1 y1 x2 y2 x3 y3  uvw<-Path 1
 x1 y1 x2 y2 x3 y3  pqr<-Path 2
 x1 y1 x2 y2 x3 y3  xyz<-Path 3
 ```
-Version 2:   
+#### [Version 2:](https://github.com/tech-igloo/UV-sterilization-bot-version2)   
 The other method is the way we store the paths and path names in .txt files. The Wifi.txt file is the same as method 1 in this method the path names are stored in a different file called pathname.txt file and the current path which is executed in auto mode is stored in currentpath.txt.In the pathname.txt file, the path names are stored in different lines. Currentpath.txt just holds one path which is currently being executed in auto mode; once the whole path is executed the file is deleted.
 ```
 Example pathname.txt :  
