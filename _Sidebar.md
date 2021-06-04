@@ -12,7 +12,7 @@
 4. [Theoritical background](/tech-igloo/Semi-autonomous-UV-sterilization-bot/wiki/Theoritical-Background#theoretical-background)
   * [Robot Kinematics](/tech-igloo/Semi-autonomous-UV-sterilization-bot/wiki/Theoritical-Background#robot-kinematics)
   * [Motor Driver selection](/tech-igloo/Semi-autonomous-UV-sterilization-bot/wiki/Theoritical-Background#motor-driver-selection)
-  * [PWM Calculation](/tech-igloo/Semi-autonomous-UV-sterilization-bot/wiki/Theoritical-Background#pwm-calculation)
+  * [PWM Calculation](/tech-igloo/Semi-autonomous-UV-sterilization-bot/wiki/Theoritical-Background#pwm-calculations)
   * [Data Storage](/tech-igloo/Semi-autonomous-UV-sterilization-bot/wiki/Theoritical-Background#data-storage)
   * [Path to coordinate conversion](/tech-igloo/Semi-autonomous-UV-sterilization-bot/wiki/Theoritical-Background#path-to-coordinate-conversion)
   * [Battery Monitoring system](/tech-igloo/Semi-autonomous-UV-sterilization-bot/wiki/Theoritical-Background#battery-monitoring-system)
