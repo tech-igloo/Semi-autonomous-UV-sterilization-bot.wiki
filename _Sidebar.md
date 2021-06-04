@@ -26,7 +26,7 @@
   * [Motor Driver](/tech-igloo/Semi-autonomous-UV-sterilization-bot/wiki/Methodology#motor-driver)
   * [Tools](/tech-igloo/Semi-autonomous-UV-sterilization-bot/wiki/Methodology#tools)
   * [Pin Configuration](/tech-igloo/Semi-autonomous-UV-sterilization-bot/wiki/Methodology#pin-configuration)
-  * [UART Configuration](/tech-igloo/Semi-autonomous-UV-sterilization-bot/wiki/Methodology#uart-configuration)
+  * [UART Communication](/tech-igloo/Semi-autonomous-UV-sterilization-bot/wiki/Methodology#uart-communication)
   * [Auto Mode Algorithm](/tech-igloo/Semi-autonomous-UV-sterilization-bot/wiki/Methodology#auto-mode-algorithm)
   * [Docking Algorithm](/tech-igloo/Semi-autonomous-UV-sterilization-bot/wiki/Methodology#docking-algorithm)
 6. [Results and Conclusions](/tech-igloo/Semi-autonomous-UV-sterilization-bot/wiki/Results-and-Conclusions)
