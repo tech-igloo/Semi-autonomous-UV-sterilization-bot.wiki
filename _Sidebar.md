@@ -35,6 +35,6 @@
   * [MVP testing](/tech-igloo/Semi-autonomous-UV-sterilization-bot/wiki/Results-and-Conclusions#mvp-testing)
   * [Conclusion](/tech-igloo/Semi-autonomous-UV-sterilization-bot/wiki/Results-and-Conclusions#conclusion)
 7. [Future Work/Improvements](/tech-igloo/Semi-autonomous-UV-sterilization-bot/wiki/Future-work-Improvements)
-8. [REFERENCES](/tech-igloo/Semi-autonomous-UV-sterilization-bot/wiki/References)
+8. [References](/tech-igloo/Semi-autonomous-UV-sterilization-bot/wiki/References)
 
 
