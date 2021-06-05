@@ -22,7 +22,7 @@ For forward and backward motion, the linear velocity of the wheels is the same a
 ω is the angular velocity of the motor and r is the radius of the wheel.
 
 ### Motor driver selection
-There are two methods of controlling the BLDC motor. They are sensorless control and sensored control. Sensorless motor drivers are used in high-speed applications such as drones and low-speed application sensored control. Sensored BLDC motor uses hall effect sensors to activate the coils at regular intervals as it is a closed-loop type of approach the motor control is precise when compared to the sensorless approach. Our application is low speed and needs precise motion. We selected BLDC Hub motors for the bot, which required a good motor controller for it to be speed regulated via ESP32. Before selecting the appropriate motor drive all the specifications of the motor were matched with the driver limits, assuming a FOS, a generic BLDC motor driver was selected. It works on 5v logic level, provides PWM speed control of the motor, and also has other features like over-current and over-voltage protection.
+There are two methods of controlling the BLDC motor. They are sensorless control and sensored control. Sensorless motor drivers are used in high-speed applications such as drones and low-speed application sensored control. Sensored BLDC motor uses hall effect sensors to activate the coils at regular intervals as it is a closed-loop type of approach the motor control is precise when compared to the sensorless approach. Our application is low speed and needs precise motion. We selected BLDC Hub motors for the bot, which required a good motor controller for it to be speed regulated via ESP32. Before selecting the appropriate motor drive, all the motor specifications were matched with the driver limits, assuming a FOS, a generic BLDC motor driver was selected. It works on 5v logic level, provides PWM speed control of the motor, and also has other features like over-current and over-voltage protection.
 
 
 Key factors for selecting a motor driver : 
@@ -54,14 +54,13 @@ align="center">
 | Speed control           | -                     | yes                          |
 | Direction control       | -                     | Yes                          |
 	
-Table 1. Comparison between motor driver and motor specifications
-
-
-
+Table 1. Comparison between motor driver and motor specifications   
+    
+ 
+![Motor driver](https://github.com/tech-igloo/Semi-autonomous-UV-sterilization-bot/blob/main/flow_chart-and-images/images/Picture1.png)   
 
 Fig. 1. Motor driver
-
-</div>
+</div>   
 
 Generally, BLDC motors have phase windings that are activated according to the commutation logic, using sensored BLDC motor control we can get the position feedback of the rotor as well as it can help in commutation. 
 The motor driver has the closed-loop control mechanism which takes hall sensor feedback and activates the windings accordingly. 
@@ -175,27 +174,39 @@ eg.1)
 ```
 ### Path to coordinate conversion 
 The robot must be trained to navigate autonomously in auto mode. The paths are stored as follows:  “f1.3000  b9.8000 r1.9002 l.1200 f1.2400”. The first letter tells about the executed operation forward-f, backward-b, left-l, right-r and followed by the distance traveled in meters for forward and back and in case of left and right the letter is followed by the angle rotated in radians. When the user records the new path, the path is stored based on the operation in terms of the distance traveled or the angle rotated and is converted to a 2D grid coordinates system that is used in auto mode to traverse the path autonomously. 
-The grid coordinates are calculated by using basic geometry calculations as we have the distance traveled in meters and angle rotated in radians using this information the grid coordinates are calculated. The variable result length is allotted dynamically by estimating the length of the path, this way it makes it possible to avoid storage issues. This logic is whenever the user records a new path and this logic is only implemented to one path which is recorded as the other paths are already converted into grid-based coordinates and saved in the path.txt file. The paths which are already in grid coordinates are copied to a temp file whereas the path which is yet to be converted is stored in a string which is passed to the convert to coordinates function, then transformed to grid coordinates and stored in the variable “result”. It is then written in place of the previous path format.
+The grid coordinates are calculated by using basic geometry calculations as we have the distance traveled in meters and angle rotated in radians using this information the grid coordinates are calculated. The variable result length is allotted dynamically by estimating the path's length; this way, it makes it possible to avoid storage issues. This logic is whenever the user records a new path and this logic is only implemented to one path which is recorded as the other paths are already converted into grid-based coordinates and saved in the path.txt file. The paths which are already in grid coordinates are copied to a temp file whereas the path which is yet to be converted is stored in a string which is passed to the convert to coordinates function, then transformed to grid coordinates and stored in the variable “result”. It is then written in place of the previous path format.
 
-<div align="center">
- Fig. 2.Path to coordinates conversion flowchart
+<div 
+align="center">   
+
+![P2C_flow-chart](https://github.com/tech-igloo/Semi-autonomous-UV-sterilization-bot/blob/main/flow_chart-and-images/path_conversion.jpg)    
+Fig. 2. Path to coordinates conversion flowchart   
+
 </div>
 
 ### Battery Monitoring System
-The key role of a battery monitor is to constantly measure the battery pack SoC. Battery pack Soc is calculated based on the battery pack voltage by using the coulombs counting method. The battery pack used in the robot is made of Li-ion cells with a capacity of 10Ah and a voltage of 36V. Each cell used in the battery pack is 3.6V with a capacity of 5000 mAh. A typical battery pack voltage would be within the range of 2.8 to 3.0 V which is considered as the discharged/low voltage state. Considering 3V as the complete discharge state of one single battery, the battery pack's complete discharge voltage would be 30V keeping the factor of safety for long battery life as 8%. The threshold for considering that the battery is running low is 32V. After research on battery voltage measuring, we came up with 2 different approaches. They are using a Voltage divider circuit or using an op-amp-based circuit.
+The key role of a battery monitor is to constantly measure the battery pack SoC. Battery pack Soc is calculated based on the battery pack voltage by using the coulombs counting method. The battery pack used in the robot is made of Li-ion cells with a capacity of 10Ah and a voltage of 36V. Each cell used in the battery pack is 3.6V with a capacity of 5000 mAh. A typical battery pack voltage would be within the range of 2.8 to 3.0 V, considered the discharged/low voltage state. Considering 3V as the complete discharge state of one single battery, the battery pack's complete discharge voltage would be 30V keeping the factor of safety for long battery life as 8%. The threshold for considering that the battery is running low is 32V. After research on battery voltage measuring, we came up with 2 different approaches. They are using a Voltage divider circuit or using an op-amp-based circuit.
 
 Voltage divider circuit for monitoring battery pack:
 The easiest way to monitor voltage is by using a voltage divider circuit which can bring down the voltage of the battery pack (36v) to 3.3v logic level and then ESP32 ADC is used to estimate the SoC then displaying on the webpage.  Using a voltage divider circuit can help us in monitoring the battery state but it's not an efficient way of measuring the battery SoC, due to power loss via the resistor. 
-	
-Fig.3 Voltage Divider
+
+<div 
+align="center">   
+   
+![VD](https://github.com/tech-igloo/Semi-autonomous-UV-sterilization-bot/blob/main/flow_chart-and-images/images/Picture2.png)   
+Fig. 3. Voltage Divider   
+
+</div>
 
 Op-Amp based circuit for monitoring battery pack:
 Usage of the op-amp inverter is energy efficient and we can adjust the gain to attempt bringing down 36V to 3.3V level. But using an inverting circuit gives the output voltage of reverse polarity and the microcontroller is not able to measure the output voltage. So we cannot use this approach unless output from the inverting circuit is given to another inverting circuit with gain 1 to get the +ve voltage which can be measured by the microcontroller. 
 
 <div 
-align="center">
+align="center">   
+   
+![Op-Amp](https://github.com/tech-igloo/Semi-autonomous-UV-sterilization-bot/blob/main/flow_chart-and-images/images/Picture3.png)   
+Fig. 4. Op-Amp circuit    
 
-Fig.4 Op-Amp circuit
 
 Comparison between op-amp and voltage divider circuit:
 
