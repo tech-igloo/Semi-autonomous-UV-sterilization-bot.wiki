@@ -30,7 +30,7 @@ align="center">
 Fig.6. Default Home page(method1)  
  
 ---   
-
+![ss1](https://github.com/tech-igloo/Semi-autonomous-UV-sterilization-bot/blob/main/flow_chart-and-images/images/Screenshot(39_5).png)   
 Fig.7.Default Home Page(method2)  
    
 ---   
@@ -42,11 +42,11 @@ Fig.8. Manual Mode
 Fig.9.Manual mode path recording    
    
 ---  
-
+![ss1](https://github.com/tech-igloo/Semi-autonomous-UV-sterilization-bot/blob/main/flow_chart-and-images/images/Screenshot%20(60).png)   
 Fig.10.Saving path   
    
 --- 
-   
+![ss1](https://github.com/tech-igloo/Semi-autonomous-UV-sterilization-bot/blob/main/flow_chart-and-images/images/Screenshot%20(59).png)   
 Fig.11.Naming path and saving   
    
 ---  
@@ -147,8 +147,9 @@ The above algorithm is purely a path-following algorithm; it does not include ob
 Normal motion function keeps tracks of rotation error and distance error from the goal point and updates the flag which thereby controls the robot to move forward or rotate. Initially, when the goal point is set the rotation flag is set to 1 which tells that the robot has to first orient itself with the goal point once the robot is within the threshold limit the _doneflag_ is set to 1 and the _rotationflag_ is set to 0. When the done flag is set to 1 then the PID loop parameters are reset to the default values. As the _rotationflag_ is 0 which means the robot is oriented with the goal point the next step is that the robot will move toward the goal point and keeps track of the error and once the robot is close by the flags are changed and the next goal point is updated and the robot starters navigation toward the next goal point. This way the robot waypoint navigation is implemented. The flow diagram of the function is shown in Fig 19.   
    
 <div    
-align="center">       
-             
+align="center">   
+      
+![f1](https://github.com/tech-igloo/Semi-autonomous-UV-sterilization-bot/blob/main/flow_chart-and-images/forwardnelse.jpg)   
 Fig.20. Path following and obstacle avoidance Flowchart   
    
 ![f2](https://github.com/tech-igloo/Semi-autonomous-UV-sterilization-bot/blob/main/flow_chart-and-images/normal_motion.jpg)   
