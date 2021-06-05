@@ -2,17 +2,32 @@
 
 ###  Simulation
 Coppelia Sim simulation platform is used for simulating the robot and the sensors. It was used to test the auto mode algorithm and obstacle avoidance logic. The algorithm to calculate the distance and angle required.
-
+<div    
+align="center">   
+      
+![c1](https://github.com/tech-igloo/Semi-autonomous-UV-sterilization-bot/blob/main/flow_chart-and-images/images/Picture18.jpg)   
 Fig.24. Obstacle collision
+   
+</div> 
 
-When the robot is navigating to the target goal location and if any obstacle is present, it is detected using ultrasonic sensors. In this way, the whole algorithm is simulated and tested for various obstacle locations. The algorithm performs well in an obstacle-free environment, it can reach the goal position effectively. When there is an obstacle detected then the detect flag is set to first try avoiding the obstacle by rotating in the direction of the absence of an obstacle. Then the robot moves forward for 0.5 sec, resulting in getting close to the obstacle before the obstacle is completely avoided. To avoid colliding with the obstacle the threshold of the obstacle detection is changed such that the robot reorients itself at a sufficient distance from the obstacle thereby avoiding collision with the obstacle.
+When the robot is navigating to the target goal location and if any obstacle is present, it is detected using ultrasonic sensors. In this way, the whole algorithm is simulated and tested for various obstacle locations. The algorithm performs well in an obstacle-free environment, it can reach the goal position effectively. When there is an obstacle detected then the detect flag is set to first try avoiding the obstacle by rotating in the direction of the absence of an obstacle. Then the robot moves forward for 0.5 sec, resulting in getting close to the obstacle before the obstacle is completely avoided. To avoid colliding with the obstacle the threshold of the obstacle detection is changed such that the robot reorients itself at a sufficient distance from the obstacle thereby avoiding collision with the obstacle.  
+
 The other issue is the dead spaces present in between in the sensors if we choose to use 3 ultrasonic sensors for obstacle avoidance. Three ultrasonic sensors with 60-degree FOV(assumption the actual FOV may vary)we have noticed there are dead spaces. To maximize the sensing area we have chosen to use 5 ultrasonic sensors and the placement of the sensor is adjusted to provide maximum sensing capability to the robot.
-
+<div    
+align="center">   
+      
+![c2](https://github.com/tech-igloo/Semi-autonomous-UV-sterilization-bot/blob/main/flow_chart-and-images/images/Picture19.png)   
 Fig.25. Sensor dead spaces
-
+   
+![c3](https://github.com/tech-igloo/Semi-autonomous-UV-sterilization-bot/blob/main/flow_chart-and-images/images/Picture20.png)   
 Fig.26. Sensor placement to minimize dead spaces
-
+    
+![c4](https://github.com/tech-igloo/Semi-autonomous-UV-sterilization-bot/blob/main/flow_chart-and-images/images/Picture21.png)   
 Fig.27. Final Simulation model 
+   
+</div> 
+  
+ 
 After all the sensor adjustments, bot modeling, and changing the parameters while keeping in mind the real-life sensor and its performance. the sensors 
 
 ### PID tuning and implementation
