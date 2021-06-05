@@ -7,8 +7,19 @@ In the future implementation, the bot should be tested along with the ultrasonic
 * Position control loop   
 Because of the large wheel dia as compared to the wheelbase to achieve precise angular rotation, position control can be used instead of velocity to avoid overshoot and errors.
 * Docking mechanism  
-When the battery is critically low the robot has to go back to the charging station to charge its batteries. This algorithm is designed from referring to some of the research papers and it is yet to be implemented. To dock itself to the charging station a pair of IR transmitters are mounted on the charging station and a pair of IR receivers are placed on the robot, once the robot is near home position the IR sensors are used to orient itself precisely.    
+When the battery is critically low the robot has to go back to the charging station to charge its batteries. This algorithm is designed from referring to some of the research papers and it is yet to be implemented. To dock itself to the charging station a pair of IR transmitters are mounted on the charging station and a pair of IR receivers are placed on the robot, once the robot is near home position the IR sensors are used to orient itself precisely.     
 
-Fig.28. Docking mechanism flow diagram[1]
+<div    
+align="center">   
+    
+![f5](https://github.com/tech-igloo/Semi-autonomous-UV-sterilization-bot/blob/main/flow_chart-and-images/Docking_version1.png)  
+   
+  
+Fig.28. Docking mechanism flow diagram[1]   
 
-Fig.29. Docking mechanism flow diagram[2]
+![f6](https://github.com/tech-igloo/Semi-autonomous-UV-sterilization-bot/blob/main/flow_chart-and-images/docking.jpg)     
+   
+  
+Fig.29. Docking mechanism flow diagram[2] 
+   
+</div> 
