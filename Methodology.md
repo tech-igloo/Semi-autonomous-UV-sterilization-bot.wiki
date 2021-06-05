@@ -8,8 +8,13 @@ Once the modeling of the robot and sensors are completed the path planning algor
 FreeRTOS is a real-time operating system that is especially used for multitasking at the microcontroller level and is implemented using embedded C coding. A dual-core microcontroller with FreeRTOS fuels up the whole project. As FreeRTOS is used for low-level microcontrollers which may not have multicores, using FreeRTOS we are capable of running multiple threads on a single core. FreeRTOS can be used for assigning multiple tasks based on priorities and the FreeRTOS takes care of scheduling each task based on priority levels to run multiple functions parallelly(multiple threads in parallel). Among multiple IDE’s available such as Eclipse, Arduino, VS code, etc. VS code along with ESP IDF is used. The code is written in embedded C and the ESP-IDF extension is used for compiling and uploading the code to the development board. The extension also provides a serial debugger which is very helpful for error debugging. 
 
 ### Software stack
+<div    
+align="center">    
 
-Fig.5 Software Stack
+![Software stack](https://github.com/tech-igloo/Semi-autonomous-UV-sterilization-bot/blob/main/flow_chart-and-images/software%20stack.png)  
+Fig.5 Software Stack   
+
+</div>   
 
 The software stack consists of all required submodules that were included in the platform. Fig. 5 shows the overview of the whole project. ESP32 being the brain of the project as we know that it is equipped with a dual-core microprocessor. The storage space available is used for storing programs, Wi-Fi credentials, and paths recorded by the user in manual mode which is retrieved back during auto mode for autonomous navigation. Running different functions parallelly is a necessity in this project rather than running them sequentially, in our application FreeRTOS helps us in running multiple functions parallelly in a single-core processor as well but ESP32 being dual-core has the facility to run two different tasks parallelly even without using RTOS. As we have three important tasks to be handled, these are handling the web interface between the user and the hardware, controlling the actuators and gathering sensor information, and an interrupter task for encoders to keep track of the current position and calculate linear and angular velocities of the robot. ESP32 has an inbuilt Wi-Fi module and it can be used in 2 modes STA and SoftAP (SAP) mode. STA mode enables ESP32 to connect to a network. In SAP mode ESP32 is used as an access point. For accessing the web interface the user has to be in the same network as the microcontroller. Once the user is connected to the network the web interface has all the necessary options to control the ESP32 wirelessly. Core 0 of ESP32 is responsible for handling all the web interfaces and it will run completely independent of other cores.  
 
@@ -17,21 +22,71 @@ Core1 of ESP32 is responsible for controlling the actuators in manual and auto m
 
 ### Web Interface
 The user can access the web interface either by typing the IP address of the ESP32 or by esp32.local/ in the browser. The home page tells about which mode ESP is currently being used either SAP(AP) or STA and also options such as manual and auto which drives the robot and the option to modify Wi-Fi credentials and a rest button that reset the whole microcontroller. The home page is as shown in Fig 6 and Fig 7. The home page also displays the battery percentage and is refreshed every 5 seconds. Refreshing the home page at constant time intervals helps us in updating the battery percentage. When the user selects the manual mode it will take you to the page as shown in Fig 8. This page is used to control the robot and the path will be recorded when the user presses start and operate the robot as shown in Fig 9. Once the path is completed and he wants to save the path the user has to press stop and then press save if he is satisfied with the path or presses new as shown in if he is not as shown in Fig 10 and name the path and submit it as shown in figure Fig 11. Then the path is saved in the memory of the microcontroller.
+<div    
+align="center">    
+    
+---
+![ss1](https://github.com/tech-igloo/Semi-autonomous-UV-sterilization-bot/blob/main/flow_chart-and-images/images/Screenshot%20(39).png)   
+Fig.6. Default Home page(method1)  
+ 
+---   
 
-Fig.6. Default Home page(method1)                 Fig.7.Default Home Page(method2)
-Fig.8. Manual Mode				  Fig.9.Manual mode path recording
-Fig.10.Saving path				  Fig.11.Naming path and saving it  				
-Fig.12.Auto Mode
+Fig.7.Default Home Page(method2)  
+   
+---   
+![ss2](https://github.com/tech-igloo/Semi-autonomous-UV-sterilization-bot/blob/main/flow_chart-and-images/images/Screenshot%20(40).png)  
+Fig.8. Manual Mode   
+  
+---   
+![ss3](https://github.com/tech-igloo/Semi-autonomous-UV-sterilization-bot/blob/main/flow_chart-and-images/images/Screenshot%20(44).png )  
+Fig.9.Manual mode path recording    
+   
+---  
 
-When the person wants to use the robot in the auto mode he presses the auto button in the home page and it takes you to a page where the path names are displayed as shown in Fig 12. The person navigates to the required path and selects required options as shown in Fig 13  such as execute if he wants the robot to start in auto mode or delete if he wants to delete the path and the user is redirected to the home page. When the user presses execution it will redirect to a page as shown in Fig 14. He can either stop the robot at any point in time by pressing the pause button or stop the auto mode completely by pressing the Stop button.
+Fig.10.Saving path   
+   
+--- 
+   
+Fig.11.Naming path and saving   
+   
+---  
+![ss4](https://github.com/tech-igloo/Semi-autonomous-UV-sterilization-bot/blob/main/flow_chart-and-images/images/Screenshot%20(53).png)  
+Fig.12.Auto Mode   
+    
+---  
 
-		Fig.13.Auto mode path options 				Fig.14.Auto mode path execution
+</div>   
 
-After pressing execute the bot is in autonomous mode and if the user presses home he can access the stop button by navigation back to auto mode and any specific path or the user can also access the stop button from the home page. If the user stops the robot in auto mode then the Docking button is enabled on the home page which is used to make the robot get back to the home position(starting point).
-If the user wants the ESP32 to change the mode of operation of ESP32 they can press SAP/STA shown in Fig 7 and it will redirect to a page as shown in Fig 15. he can either start the ESP in SAP mode or use STA and save Wi-Fi credentials as shown in Fig 16.
+When the person wants to use the robot in the auto mode he presses the auto button on the home page and it takes you to a page where the path names are displayed as shown in Fig 12. The person navigates to the required path and selects required options as shown in Fig 13  such as execute if he wants the robot to start in auto mode or delete if he wants to delete the path and the user is redirected to the home page. When the user presses execution it will redirect to a page as shown in Fig 14. He can either stop the robot at any point in time by pressing the pause button or stop the auto mode completely by pressing the Stop button.   
 
-                      
-Fig.15.Modes of ESP32			  Fig.16.SAP mode Wi-Fi credentials
+<div    
+align="center">   
+ 
+![ss4](https://github.com/tech-igloo/Semi-autonomous-UV-sterilization-bot/blob/main/flow_chart-and-images/images/Screenshot%20(54).png)   
+Fig.13.Auto mode path options   
+   
+--- 
+![ss4](https://github.com/tech-igloo/Semi-autonomous-UV-sterilization-bot/blob/main/flow_chart-and-images/images/Screenshot%20(55).png)   
+Fig.14.Auto mode path execution    
+   
+---   				
+</div> 
+
+After pressing execute the bot is in autonomous mode and if the user presses home he can access the stop button by navigating back to auto mode and any specific path or the user can also access the stop button from the home page. If the user stops the robot in auto mode then the Docking button is enabled on the home page which is used to make the robot get back to the home position(starting point).
+If the user wants the ESP32 to change the mode of operation of ESP32 they can press SAP/STA shown in Fig 7 and it will redirect to a page as shown in Fig 15. he can either start the ESP in SAP mode or use STA and save Wi-Fi credentials as shown in Fig 16.   
+
+<div    
+align="center">       
+ 
+![ss4](https://github.com/tech-igloo/Semi-autonomous-UV-sterilization-bot/blob/main/flow_chart-and-images/images/Screenshot%20(56).png)   
+Fig.15.Modes of ESP32   
+   
+--- 
+![ss4](https://github.com/tech-igloo/Semi-autonomous-UV-sterilization-bot/blob/main/flow_chart-and-images/images/Screenshot%20(58).png)  
+Fig.16.SAP mode Wi-Fi credentials    
+   
+---   	                        
+</div> 
 
 ### Encoder feedback
 To find out the position of the bot, we need to keep track of the velocity of the motors to calculate how much the bot has moved and in what direction. So for the positional feedback odometry is used with the help of optical encoders. To fetch the encoder signal hardware interrupts are used. The encoders selected have a resolution of 25 pulses per rotation, which is doubled with the help of dual-edge detection interrupt in ESP32. FreeRTOS provides a queue API used here to record the interrupts if the ISR cannot process them fast enough at higher speeds. This minimizes the risk of missing an interrupt that can create errors in localizing. The enoder_task is created to run parallelly in core 1, which checks for the queue whenever there is an entry, then it is updated to the respective global variables depending upon the GPIO it came from. Also, the interrupt service is disabled when actuation is not required to discard any unwanted ticks.  
@@ -44,14 +99,18 @@ The Web Server which acts as the user interface uses HTML skills and for program
 Once the HTML web server is up and running, we did the integration of GPIO and algorithm implementation in embedded C with real hardware such as motor driver and encoders to check the performance of the robot in a real environment and PID tuning to be done accordingly to maximize the performance. 
 
 ### Pin configuration 
-The circuit diagram is designed using the EasyEDA platform. Fig.17. shows the connection of ESP32 with the motor driver, encoders, and voltage monitoring system. The version is just a test model which is based on components selected for testing the functionality but the final design will have a different motor driver and the design. All the connections are made as shown.
+The circuit diagram is designed using the EasyEDA platform. Fig.17. shows the connection of ESP32 with the motor driver, encoders, and voltage monitoring system. The version is just a test model which is based on components selected for testing the functionality but the final design will have a different motor driver and the design. All the connections are made as shown.   
+   
+<div    
+align="center">   
 
-Fig.17. The circuit diagram(testing bot)
+![Sch1](https://github.com/tech-igloo/Semi-autonomous-UV-sterilization-bot/blob/main/flow_chart-and-images/images/Picture15.png)   
+Fig.17. The circuit diagram(testing bot)   
 
-
-Fig.18. The circuit diagram(final bot)
-
-
+![Sch2](https://github.com/tech-igloo/Semi-autonomous-UV-sterilization-bot/blob/main/flow_chart-and-images/images/Picture16.png)   
+Fig.18. The circuit diagram(final bot)    
+  
+</div>  
 
 ### UART communication
 The Ultrasonic sensor URM37 has 3 different modes of operation. They are PWM trigger mode, auto measure mode, and Serial passive mode, we have chosen to use auto measure mode. In this mode, the sensor must be programmed initially. The data to be communicated to the sensor is of format as follows,   
@@ -61,9 +120,15 @@ The Ultrasonic sensor URM37 has 3 different modes of operation. They are PWM tri
 * 0x02 – Operation Mode (0xaa for autonomous mode) (0xbb for PWM passive control mode)
 * The return data format will be: 0x44＋Add＋Data＋SUM
 
-The data is written to the ultrasonic sensor using UART communication; the pin connection with Arduino UNO is shown in Fig 14, similar connections are made with ESP32 as well for programming the sensor to auto mode and reading the sensor data continuously if an obstacle is present or not.
-	
-Fig. 19. UART pin connection with Arduino
+The data is written to the ultrasonic sensor using UART communication; the pin connection with Arduino UNO is shown in Fig 14, similar connections are made with ESP32 as well for programming the sensor to auto mode and reading the sensor data continuously if an obstacle is present or not.   
+   
+<div    
+align="center">       
+   
+![Sch3](https://github.com/tech-igloo/Semi-autonomous-UV-sterilization-bot/blob/main/flow_chart-and-images/images/Picture17.png)    
+Fig. 19. UART pin connection with Arduino  
+  
+</div>
 
 ### Auto mode algorithm
 The path is stored in the memory of the microcontroller and is retrieved back in auto mode and the path is given to the algorithm.
@@ -79,22 +144,37 @@ Documentation of Path Following algorithm :
 The above algorithm is purely a path-following algorithm; it does not include obstacle avoidance. The flow chart of the path-following algorithm along with obstacle avoidance is shown in Fig.17.  
   
  
-Normal motion function keeps tracks of rotation error and distance error from the goal point and updates the flag which thereby controls the robot to move forward or rotate. Initially, when the goal point is set the rotation flag is set to 1 which tells that the robot has to first orient itself with the goal point once the robot is within the threshold limit the _doneflag_ is set to 1 and the _rotationflag_ is set to 0. When the done flag is set to 1 then the PID loop parameters are reset to the default values. As the _rotationflag_ is 0 which means the robot is oriented with the goal point the next step is that the robot will move toward the goal point and keeps track of the error and once the robot is close by the flags are changed and the next goal point is updated and the robot starters navigation toward the next goal point. This way the robot waypoint navigation is implemented. The flow diagram of the function is shown in Fig 19.
-
-Fig.20. Path following and obstacle avoidance Flowchart 
-
-Fig.21. Normal motion flow diagram
+Normal motion function keeps tracks of rotation error and distance error from the goal point and updates the flag which thereby controls the robot to move forward or rotate. Initially, when the goal point is set the rotation flag is set to 1 which tells that the robot has to first orient itself with the goal point once the robot is within the threshold limit the _doneflag_ is set to 1 and the _rotationflag_ is set to 0. When the done flag is set to 1 then the PID loop parameters are reset to the default values. As the _rotationflag_ is 0 which means the robot is oriented with the goal point the next step is that the robot will move toward the goal point and keeps track of the error and once the robot is close by the flags are changed and the next goal point is updated and the robot starters navigation toward the next goal point. This way the robot waypoint navigation is implemented. The flow diagram of the function is shown in Fig 19.   
+   
+<div    
+align="center">       
+             
+Fig.20. Path following and obstacle avoidance Flowchart   
+   
+![f2](https://github.com/tech-igloo/Semi-autonomous-UV-sterilization-bot/blob/main/flow_chart-and-images/normal_motion.jpg)   
+Fig.21. Normal motion flow diagram   
+</div> 
 
 ### Docking algorithm 
 
 #### [Version 1:](https://github.com/tech-igloo/Semi-autonomous-UV-sterilization-bot)
-A major difference in this version is the availability of docking provision only when the user stops the executing path in between or if the executed path is an open path and the final coordinates of the bot are not close to home. Only in these cases, docking button will appear on the home webpage. When it is pressed the docking algorithm starts executing the last path from the final executed coordinates to home coordinates, which then directs to another webpage with a pause, stop, and home button, similar to auto mode. The current version of the algorithm incorporates only reaching the home/docking point but not performing the actual docking connection for charging. That has been included to be implemented in future work, although research has been done on the automated charging connection while docking.
-
-Fig. 22. Docking Path reversal flow diagram[method 1]
+A major difference in this version is the availability of docking provision only when the user stops the executing path in between or if the executed path is an open path and the final coordinates of the bot are not close to home. Only in these cases, docking button will appear on the home webpage. When it is pressed the docking algorithm starts executing the last path from the final executed coordinates to home coordinates, which then directs to another webpage with a pause, stop, and home button, similar to auto mode. The current version of the algorithm incorporates only reaching the home/docking point but not performing the actual docking connection for charging. That has been included to be implemented in future work, although research has been done on the automated charging connection while docking.   
+   
+<div    
+align="center">     
+    
+![f3](https://github.com/tech-igloo/Semi-autonomous-UV-sterilization-bot/blob/main/flow_chart-and-images/Docking_reversal.png)   
+Fig. 22. Docking Path reversal flow diagram[method 1]   
+</div> 
 
 #### [Version 2:](https://github.com/tech-igloo/UV-sterilization-bot)
 The main need for the docking logic is when the robot has to come to the home position or to the charging station where the battery will be charged. The docking logic is implemented when the user presses the stop button while the bot is executing the auto mode assuming that the path is always a closed path and the initial and the final coordinate of the robot is the same or when the battery is critically low.
-When the logic is to be implemented then the robot is initially stopped by using the setting auto_flag to 0 and stopping the robot. Once the robot is stopped then the logic is implemented which goes through the currently executing path and reverse the path till the waypoints which are already achieved and store the reversed path in currentpath.txt file and put the robot back in auto mode with the modified path. This way the robot will navigate back to the home position autonomously.
-
-
-Fig.23. Docking Path reversal flow diagram[method 2]
+When the logic is to be implemented then the robot is initially stopped by using the setting auto_flag to 0 and stopping the robot. Once the robot is stopped then the logic is implemented which goes through the currently executing path and reverse the path till the waypoints which are already achieved and store the reversed path in currentpath.txt file and put the robot back in auto mode with the modified path. This way the robot will navigate back to the home position autonomously.   
+   
+<div    
+align="center">   
+    
+![f4](https://github.com/tech-igloo/Semi-autonomous-UV-sterilization-bot/blob/main/flow_chart-and-images/batter_low.jpg)   
+Fig.23. Docking Path reversal flow diagram[method 2]   
+   
+</div> 
